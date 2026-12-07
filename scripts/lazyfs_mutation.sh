@@ -29,9 +29,9 @@ TOML
 mount_lz() {
   fusermount3 -uz "$MNT" 2>/dev/null || fusermount -uz "$MNT" 2>/dev/null
   rm -f "$FIFO" "$DONE"
-  "$LZ/scripts/mount-lazyfs.sh" -c "$CFG" -m "$MNT" -r "$ROOT" -s >/dev/null 2>&1
+  ( cd "$LZ" && "$LZ/scripts/mount-lazyfs.sh" -c "$CFG" -m "$MNT" -r "$ROOT" -s ) >"$WORK/mount.log" 2>&1
   for _ in $(seq 50); do [ -p "$FIFO" ] && mountpoint -q "$MNT" && return 0; sleep 0.1; done
-  echo "lazyfs mount failed" >&2; exit 1
+  echo "lazyfs mount failed (see $WORK/mount.log)" >&2; cat "$WORK/mount.log" >&2; exit 1
 }
 umount_lz() { fusermount3 -uz "$MNT" 2>/dev/null || fusermount -uz "$MNT" 2>/dev/null; pkill -x lazyfs 2>/dev/null; sleep 0.3; }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 行程當機（kill -9）：page cache 仍在，預期所有寫法都 0 錯 → 「一般測試看不出問題」。
+# 行程當機（kill -9）：page cache 仍在，除 b0_truncate（truncate 後 write 前被殺會留下空檔）外，預期所有寫法 0 錯 →「一般測試看不出問題」。
 # 用法：./killtest.sh [reps=200] > kill_results.csv
 set -u
 REPS=${1:-200}; OSX=${OSX:-/usr/local/bin/osx}; W=${WORK:-/var/tmp/osx-kill}

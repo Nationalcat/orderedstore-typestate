@@ -5,7 +5,7 @@
 sudo apt install -y build-essential git cmake g++ libfuse3-dev fuse3
 curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y && . ~/.cargo/env
 cd orderedstore && cargo build --release && cargo test     # RQ1：trybuild 編譯期測試
-sudo ./scripts/install_pi.sh
+sudo bash scripts/install_pi.sh
 ```
 **請先備份 SD 卡映像。**
 
@@ -15,7 +15,7 @@ sudo ./scripts/install_pi.sh
 錯誤訊息存在 `tests/compile_fail/*.stderr`，可直接引用進論文表格。
 
 ## 2. kill -9（約 5 分鐘）
-`sudo ./scripts/killtest.sh 200 > kill.csv && python3 scripts/analyze.py kill.csv`
+`sudo bash scripts/killtest.sh 200 > kill.csv && python3 scripts/analyze.py kill.csv`
 
 ## 3. LazyFS 系統化注入
 ```
@@ -39,4 +39,4 @@ python3 scripts/analyze.py /var/lib/osx/results.csv --by tag
 把 service 內 `TAG=noauto`，並清掉 `/var/lib/osx/cycle` 與 results.csv（先備份）後重開。
 
 ## 5. RQ3 效能
-`sudo ./scripts/bench.sh > bench.csv`（不要和 crashloop 同時跑）
+`sudo bash scripts/bench.sh > bench.csv`（不要和 crashloop 同時跑）
