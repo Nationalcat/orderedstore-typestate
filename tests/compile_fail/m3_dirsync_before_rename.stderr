@@ -1,0 +1,7 @@
+error[E0599]: no method named `sync_dir` found for struct `TempFile<Synced>` in the current scope
+ --> tests/compile_fail/m3_dirsync_before_rename.rs:6:16
+  |
+6 |     let _d = s.sync_dir();
+  |                ^^^^^^^^ method not found in `TempFile<Synced>`
+  |
+  = note: the method was found for `TempFile<Renamed>`

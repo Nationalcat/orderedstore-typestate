@@ -1,0 +1,5 @@
+error[E0451]: field `_private` of struct `Durable` is private
+ --> tests/compile_fail/forge_durable.rs:4:24
+  |
+4 |     let _d = Durable { _private: () };
+  |                        ^^^^^^^^ private field

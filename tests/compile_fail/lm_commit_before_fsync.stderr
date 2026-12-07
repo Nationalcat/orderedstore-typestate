@@ -1,0 +1,5 @@
+error[E0599]: no method named `commit` found for struct `orderedstore::Pending<'a>` in the current scope
+ --> tests/compile_fail/lm_commit_before_fsync.rs:6:42
+  |
+6 |     let _ = log.append(1, b"x").unwrap().commit();
+  |                                          ^^^^^^ method not found in `orderedstore::Pending<'_>`

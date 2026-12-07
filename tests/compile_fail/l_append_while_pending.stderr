@@ -1,0 +1,9 @@
+error[E0499]: cannot borrow `log` as mutable more than once at a time
+ --> tests/compile_fail/l_append_while_pending.rs:7:14
+  |
+6 |     let p = log.append(1, b"x").unwrap();
+  |             --- first mutable borrow occurs here
+7 |     let _q = log.append(2, b"y").unwrap();
+  |              ^^^ second mutable borrow occurs here
+8 |     let _ = p.sync();
+  |             - first borrow later used here

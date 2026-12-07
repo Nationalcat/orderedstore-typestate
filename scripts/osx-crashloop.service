@@ -1,0 +1,10 @@
+[Unit]
+Description=OrderedStore simulated power-loss loop (sysrq-c)
+After=local-fs.target ssh.service
+[Service]
+Type=simple
+Environment=MAX_CYCLES=300
+Environment=TAG=default
+ExecStart=/usr/local/bin/crashloop.sh
+[Install]
+WantedBy=multi-user.target

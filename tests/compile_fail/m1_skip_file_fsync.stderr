@@ -1,0 +1,7 @@
+error[E0599]: no method named `rename_over` found for struct `TempFile<Written>` in the current scope
+ --> tests/compile_fail/m1_skip_file_fsync.rs:6:15
+  |
+6 |     let _ = t.rename_over().unwrap().sync_dir();
+  |               ^^^^^^^^^^^ method not found in `TempFile<Written>`
+  |
+  = note: the method was found for `TempFile<Synced>`

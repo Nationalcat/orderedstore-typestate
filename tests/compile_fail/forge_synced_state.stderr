@@ -1,0 +1,9 @@
+error[E0451]: fields `file`, `tmp`, `target` and `_state` of struct `TempFile` are private
+ --> tests/compile_fail/forge_synced_state.rs:6:43
+  |
+6 |     let _t: TempFile<Synced> = TempFile { file: f, tmp: "a".into(), target: "b".into(), _state: PhantomData };
+  |                                           ^^^^     ^^^              ^^^^^^              ^^^^^^ private field
+  |                                           |        |                |
+  |                                           |        |                private field
+  |                                           |        private field
+  |                                           private field

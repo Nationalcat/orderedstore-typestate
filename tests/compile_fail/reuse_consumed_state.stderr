@@ -1,0 +1,15 @@
+error[E0382]: use of moved value: `w`
+ --> tests/compile_fail/reuse_consumed_state.rs:7:18
+  |
+5 |     let w = TempFile::create(Path::new("cfg"), b"x").unwrap();
+  |         - move occurs because `w` has type `TempFile<Written>`, which does not implement the `Copy` trait
+6 |     let _s = w.sync().unwrap();
+  |                ------ `w` moved due to this method call
+7 |     let _again = w.sync();
+  |                  ^ value used here after move
+  |
+note: `TempFile::<Written>::sync` takes ownership of the receiver `self`, which moves `w`
+ --> src/lib.rs
+  |
+  |     pub fn sync(self) -> io::Result<TempFile<Synced>> {
+  |                 ^^^^
